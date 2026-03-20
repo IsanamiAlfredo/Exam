@@ -1,0 +1,27 @@
+Ejecución del proyecto
+
+1. Despliegue del Backend 
+
+Diríjase a la ruta src/main/java/com/example/backend/.
+Localice el archivo BackendApplication.java. Haga clic derecho sobre él y seleccione la opción "Run Java".
+El servicio se iniciará automáticamente en el puerto 8080.
+El sistema utiliza un repositorio de datos almacenado en src/main/resources/data/usuarios.txt.
+
+2. Despliegue del Frontend
+
+Ejecución: Abra el archivo login.html. Haga clic derecho en cualquier parte del código y seleccione "Open with Live Server".
+
+3. Credenciales de Acceso 
+
+Administrador: Isa / Contraseña: 12345
+Agente: vcampos / Contraseña: alpha99
+Promotor: srios / Contraseña: beta123
+
+
+Repositorio:
+
+https://github.com/IsanamiAlfredo/Exam.git
+
+Proyecto comprimido: 
+
+https://drive.google.com/drive/folders/18HPbIDbu2eNSmyEkTvHIX8xpvzo8pRdi?usp=sharing

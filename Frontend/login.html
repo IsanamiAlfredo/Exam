@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <style>
+        #dashboard-section {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div class="login-wrapper" id="login-section">
+        <div class="login-card">
+            <h2 class="login-title">Iniciar Sesión</h2>
+            <div class="alert alert-danger d-none" id="login-error"></div>
+            <form id="login-form">
+                <div class="mb-3">
+                    <input type="text" id="username" class="login-input" placeholder="Usuario" required>
+                </div>
+                <div class="mb-4">
+                    <input type="password" id="password" class="login-input" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="login-btn-blue">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-section">
+        <div class="app-layout">
+
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    <div class="sidebar-brand">Examen</div>
+                    <ul class="sidebar-nav">
+                        <li class="sidebar-item active"><span>Inicio</span></li>
+                        <li class="sidebar-item"><span>Usuarios</span></li>
+                        <li class="sidebar-item"><span>Perfil</span></li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="btn btn-outline-danger w-100" id="btn-logout"> Cerrar sesión </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <header class="main-header d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-light d-lg-none" id="btn-toggle-sidebar">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div id="seccion-inicio">
+                    <div class="container-fluid mt-4">
+                        <h4 id="user-welcome">¡Bienvenido!</h4>
+                        <hr>
+                        <p>Resumen general del sistema:</p>
+                        <ul>
+                            <li><strong>Total de Usuarios:</strong> 23</li>
+                            <li><strong>Usuarios Activos:</strong> 16</li>
+                            <li><strong>Usuarios Inactivos:</strong> 7</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="seccion-usuarios" style="display: none;">
+                    <div class="container-fluid mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div id="table-left-controls"></div>
+                            <div class="d-flex gap-2">
+                                <select id="filtro-tipo" class="form-select w-auto">
+                                    <option value="">Todos los usuarios</option>
+                                    <option value="Administrador">Administrador</option>
+                                    <option value="Agente">Agente</option>
+                                    <option value="Promotor">Promotor</option>
+                                </select>
+                                <button id="btn-refresh" class="btn btn-primary">Refrescar</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="usuarios-table" class="table nowrap w-100">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Clave</th>
+                                        <th>Tipo</th>
+                                        <th>Nombre</th>
+                                        <th>Apellido Paterno</th>
+                                        <th>Apellido Materno</th>
+                                        <th>Username</th>
+                                        <th>Tipo Usuario</th>
+                                        <th>Fecha Inicio Sesion</th>
+                                        <th>Fecha Fin Sesion</th>
+                                        <th>Tiempo En Linea</th>
+                                        <th>Estatus</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="seccion-perfil" style="display: none;">
+                    <div class="container-fluid mt-4">
+                        <h4 id="perfil-nombre-titulo">Cargando...</h4>
+                        <p><span id="perfil-rol-badge">Rol</span></p>
+                        <hr>
+                        <div class="mt-3">
+                            <label>Nombre Completo:</label><br>
+                            <input type="text" id="perfil-nombre" disabled size="40" class="mb-2">
+                            <br>
+                            <label>Username:</label><br>
+                            <input type="text" id="perfil-username" disabled size="40" class="mb-2">
+                            <br>
+                            <label>Estatus de Cuenta:</label><br>
+                            <input type="text" id="perfil-estatus" disabled size="40">
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
